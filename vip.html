@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApplinkBot | منشی هوش مصنوعی و نوبت‌دهی ۲۴ ساعته در بله</title>
+  <meta name="description" content="ربات هوشمند نوبت‌دهی و منشی ۲۴ ساعته هوش مصنوعی ویژه سالن‌های زیبایی، کلینیک‌ها و خدمات در پیام‌رسان بله. بدون نیاز به فیلترشکن، همراه با دریافت بیعانه و ضدکنسلی." />
+
+  <!-- فونت فارسی وزیرمتن (سازگار با اینترنت ایران + فالبک سیستمی) -->
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
+  <style>
+    :root {
+      --bg-main: #090d16;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2438;
+      --primary: #8b5cf6;
+      --primary-glow: rgba(139, 92, 246, 0.35);
+      --bale-green: #10b981;
+      --bale-green-hover: #059669;
+      --accent-rose: #f43f5e;
+      --accent-gold: #f59e0b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.75;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.10), transparent 35%);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── نوار بالای صفحه (Navbar) ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.82);
+      border-bottom: 1px solid var(--border-color);
+      padding: 14px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--bale-green));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px var(--primary-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-bale {
+      background: linear-gradient(135deg, var(--bale-green), #047857);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-bale:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.45);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* ── بخش اول: Hero + شبیه‌ساز موبایل ── */
+    .hero {
+      padding: 65px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.35)
+      ;
+      color: #c4b5fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.65rem;
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #a78bfa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .trust-badges span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── قاب گوشی شبیه‌ساز چت بله ── */
+    .phone-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .demo-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border-color);
+    }
+
+    .demo-tab {
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      transition: 0.2s;
+    }
+
+    .demo-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .phone-mockup {
+      width: 100%;
+      max-width: 370px;
+      background: #0e1621;
+      border-radius: 30px;
+      border: 6px solid #1f2937;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(139, 92, 246, 0.15);
+      overflow: hidden;
+    }
+
+    .bale-header {
+      background: #17212b;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .bale-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #3b82f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .bale-title h4 {
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .bale-title span {
+      font-size: 0.75rem;
+      color: #34d399;
+    }
+
+    .chat-body {
+      padding: 16px;
+      min-height: 350px;
+      max-height: 390px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: radial-gradient(circle at center, #131d2a, #0e1621);
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-user {
+      align-self: flex-start;
+      background: #2b5278;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-bot {
+      align-self: flex-end;
+      background: #182533;
+      color: #e2e8f0;
+      border-bottom-left-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .inline-btn {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .inline-btn:hover {
+      background: rgba(16, 185, 129, 0.32);
+    }
+
+    /* ── تیتر بخش‌ها ── */
+    .section {
+      padding: 75px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* ── بخش دوم: ماشین‌حساب محاسبه ضرر کنسلی ── */
+    .calc-box {
+      background: linear-gradient(145deg, #131c2e, #0f1523);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .slider-group {
+      margin-bottom: 26px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .slider-val {
+      color: #34d399;
+      font-weight: 900;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .calc-result {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+
+    .calc-result .loss-label {
+      color: #fda4af;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .calc-result .loss-number {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent-rose);
+      margin-bottom: 12px;
+    }
+
+    .calc-result .save-note {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    /* ── بخش سوم: مزایا و معماری هوشمند ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: 0.25s;
+    }
+
+    .feature-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── بخش چهارم: جدول پکیج‌ها (Pricing) ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .price-card.popular {
+      background: linear-gradient(180deg, #1b1736 0%, #111827 100%);
+      border: 2px solid var(--primary);
+      box-shadow: 0 20px 50px rgba(139, 92, 246, 0.22);
+      transform: scale(1.03);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, var(--primary), #ec4899);
+      color: #fff;
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .plan-target {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .plan-price small {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .daily-anchor {
+      display: inline-block;
+      margin: 8px 0 22px;
+      font-size: 0.82rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      padding: 4px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 28px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      color: #cbd5e1;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* ── سوالات متداول (FAQ) ── */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 22px;
+      cursor: pointer;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 1rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "＋";
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+
+    details[open] summary::after {
+      content: "－";
+    }
+
+    details p {
+      margin-top: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 12px;
+    }
+
+    /* ── فوتر ── */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 40px 0 90px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── نوار شناور پایین موبایل ── */
+    .mobile-sticky-cta {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-color);
+      padding: 12px 16px;
+    }
+
+    /* ── واکنش‌گرا (موبایل و تبلت) ── */
+    @media (max-width: 920px) {
+      .hero-grid,
+      .calc-box,
+      .features-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .price-card.popular {
+        transform: scale(1);
+      }
+
+      .mobile-sticky-cta {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ۱. نوار ناوبری -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-badge">🤖</div>
+        <span>Applink<span style="color:#34d399">Bot</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo">دموی زنده</a>
+        <a href="#calculator">محاسبه سود</a>
+        <a href="#features">امکانات هوشمند</a>
+        <a href="#pricing">تعرفه‌ها</a>
+        <a href="#faq">سوالات متداول</a>
+      </nav>
+      <a href="https://ble.ir/Applink_Vip_Bot" target="_blank" class="btn btn-bale">
+        🚀 ورود به ربات بله
+      </a>
+    </div>
+  </header>
+
+  <!-- ۲. بخش Hero + شبیه‌ساز تعاملی چت بله -->
+  <section class="hero" id="demo">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-tag">
+          ✨ نسل جدید نوبت‌دهی هیبریدی + هوش مصنوعی در ایران
+        </div>
+        <h1>
+          منشی هوشمند ۲۴ ساعته <br />
+          <span class="gradient-text">سالن زیبایی و کلینیک شما</span> در بله
+        </h1>
+        <p>
+          پایان دایرکت‌های تکراری «قیمت چنده؟» و خداحافظی با کنسلی نوبت‌ها!
+          مشتریان شما <strong>بدون نیاز به فیلترشکن</strong> مشاوره می‌گیرند، بیعانه می‌پردازند و نوبتشان در ۲ میلی‌ثانیه ثبت می‌شود.
+        </p>
+        <div class="hero-actions">
+          <a href="https://ble.ir/Applink_Vip_Bot" target="_blank" class="btn btn-bale">
+            💬 تست رایگان و ساخت ربات در بله
+          </a>
+          <a href="#calculator" class="btn btn-outline">
+            📊 محاسبه ضرر کنسلی سالن شما
+          </a>
+        </div>
+        <div class="trust-badges">
+          <span>✅ بدون نیاز به فیلترشکن</span>
+          <span>✅ دریافت بیعانه ضدکنسلی</span>
+          <span>✅ راه‌اندازی در ۳ دقیقه</span>
+        </div>
+      </div>
+
+      <!-- شبیه‌ساز تعاملی موبایل -->
+      <div class="phone-wrapper">
+        <div class="demo-tabs">
+          <button class="demo-tab active" onclick="switchDemo('salon', this)">💇‍♀️ سالن زیبایی</button>
+          <button class="demo-tab" onclick="switchDemo('clinic', this)">🦷 کلینیک پزشکی</button>
+          <button class="demo-tab" onclick="switchDemo('service', this)">🔧 خدمات و مشاوره</button>
+        </div>
+
+        <div class="phone-mockup">
+          <div class="bale-header">
+            <div class="bale-avatar">🤖</div>
+            <div class="bale-title">
+              <h4 id="chat-header-name">منشی هوشمند سالن گل‌آرا</h4>
+              <span>● آنلاین در بله (پاسخگویی آنی)</span>
+            </div>
+          </div>
+          <div class="chat-body" id="chat-box">
+            <!-- محتوای چت با جاوااسکریپت پر می‌شود -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ۳. ماشین‌حساب تعاملی ضرر کنسلی نوبت -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <h2>هر ماه چقدر پول را به خاطر «کنسلی و دیر جواب دادن» از دست می‌دهید؟</h2>
+        <p>اهرم‌های زیر را بر اساس وضعیت فعلی سالن یا مطب خود تغییر دهید تا واقعیت مالی کسب‌وکارتان را ببینید:</p>
+      </div>
+
+      <div class="calc-box">
+        <div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>تعداد نوبت‌های کنسل‌شده یا دایرکت‌های از دست‌رفته در هفته:</span>
+              <span class="slider-val"><span id="cancel-count-val">4</span> نوبت در هفته</span>
+            </div>
+            <input type="range" id="cancel-slider" min="1" max="20" value="4" oninput="updateCalculator()" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>میانگین مبلغ هر خدمت شما (تومان):</span>
+              <span class="slider-val"><span id="service-price-val">۶۰۰,۰۰۰</span> تومان</span>
+            </div>
+            <input type="range" id="price-slider" min="200000" max="3000000" step="100000" value="600000" oninput="updateCalculator()" />
+          </div>
+
+          <p style="font-size: 0.88rem; color: var(--text-muted);">
+            💡 علاوه بر این مبلغ، حقوق یک منشی یا ادمین پاسخگو در ایران به طور میانگین <strong>سالی ۱۵۰ تا ۲۰۰ میلیون تومان</strong> هزینه دارد!
+          </p>
+        </div>
+
+        <div class="calc-result">
+          <div class="loss-label">ضرر خالص سالانه کسب‌وکار شما از وقت‌های سوخته:</div>
+          <div class="loss-number" id="annual-loss-output">۱۲۴,۸۰۰,۰۰۰ تومان</div>
+          <div class="save-note">
+            ✨ با سیستم <strong>دریافت بیعانه و یادآوری خودکار ApplinkBot</strong>، تنها با ذخیره ۲ نوبت در ماه، کل هزینه سالانه ربات شما برمی‌گردد!
+          </div>
+          <a href="https://ble.ir/Applink_Vip_Bot" target="_blank" class="btn btn-bale" style="width: 100%;">
+            🛡️ همین الان جلوی این ضرر را بگیرید
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ۴. امکانات و مزایای رقابتی -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>چرا بهترین سالن‌ها و کلینیک‌ها سراغ ApplinkBot می‌روند؟</h2>
+        <p>ترکیب سرعت محلی فوق‌سریع با مغز متفکر هوش مصنوعی در پیام‌رسان بومی بله</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>مشاوره هوشمند ۲۴ ساعته</h3>
+          <p>حتی ساعت ۲ بامداد که شما خواب هستید، هوش مصنوعی مثل یک متخصص به سوالات مشتریان درباره خدمات و قیمت‌ها پاسخ می‌دهد و دکمه رزرو را جلویشان می‌گذارد.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>دریافت بیعانه و ضدکنسلی</h3>
+          <p>پشتیبانی از پرداخت درون‌برنامه‌ای بله (شاپرک بدون فیلترشکن) و سیستم محبوب کارت‌به‌کارت با تایید تک‌کلیکی مدیر برای صفر کردن نوبت‌های سرکاری.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔁</div>
+          <h3>یادآوری خودکار وقت ترمیم</h3>
+          <p>ماشین پول‌سازی شما! ربات به صورت خودکار سر موعد ترمیم ناخن، مژه، رنگ مو یا چکاپ دندانپزشکی به مشتری پیام می‌دهد و وقت جدید رزرو می‌کند.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>معماری هیبریدی ضدقطعی</h3>
+          <p>کلیک روی تقویم و اسلات‌های زمانی در کمتر از ۲ میلی‌ثانیه روی سرور محلی انجام می‌شود؛ بدون تداخل نوبت و مقاوم در برابر اختلالات اینترنت.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>راه‌اندازی ۱ دقیقه‌ای با متن</h3>
+          <p>نیازی به ورود دستی و خسته‌کننده اطلاعات نیست! لیست قیمت و پرسنل خود را یکجا بفرستید تا هوش مصنوعی کل پنل شما را خودکار بسازد.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🇮🇷</div>
+          <h3>در بله؛ بدون نیاز به فیلترشکن</h3>
+          <p>وقتی مشتری از اینستاگرام قصد پرداخت بیعانه دارد، درگاه بانکی با فیلترشکن باز نمی‌شود؛ اما در بله همه چیز روان، رسمی و آنی انجام می‌شود.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ۵. پکیج‌ها و سرمایه‌گذاری -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header">
+        <h2>یک‌بار سرمایه‌گذاری؛ یک سال آسودگی خاطر</h2>
+        <p>کمتر از حقوق ۱۰ روز یک منشی هزینه کنید و ۳۶۵ روز سال منشی هوشمند داشته باشید</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- پلن اول -->
+        <div class="price-card">
+          <div class="plan-name">پکیج نقره‌ای (پایه)</div>
+          <div class="plan-target">مناسب ناخن‌کارها، مژه‌کارها و آرایشگاه‌ها</div>
+          <div class="plan-price">۳,۰۰۰,۰۰۰ <small>تومان / سالانه</small></div>
+          <div class="daily-anchor">☕ فقط روزی ۸ هزار تومان!</div>
+          <ul class="plan-features">
+            <li>✅ تقویم نوبت‌دهی سریع با دکمه شیشه‌ای</li>
+            <li>✅ مدیریت پرسنل و ساعات کاری</li>
+            <li>✅ ارسال پیام یادآوری ۲۴ ساعت قبل نوبت</li>
+            <li>✅ دریافت بیعانه (کارت‌به‌کارت هوشمند)</li>
+            <li>✅ لینک اختصاصی جهت قرار دادن در بایو اینستاگرام</li>
+          </ul>
+          <a href="https://ble.ir/Applink_Vip_Bot" target="_blank" class="btn btn-outline">شروع با پکیج نقره‌ای</a>
+        </div>
+
+        <!-- پلن دوم (VIP) -->
+        <div class="price-card popular">
+          <div class="popular-badge">🔥 پرفروش‌ترین انتخاب مدیران</div>
+          <div class="plan-name">پکیج طلایی (VIP هوشمند)</div>
+          <div class="plan-target">ویژه سالن‌های زیبایی، مراکز لیزر و خدمات</div>
+          <div class="plan-price">۶,۰۰۰,۰۰۰ <small>تومان / سالانه</small></div>
+          <div class="daily-anchor">🚀 فقط روزی ۱۶ هزار تومان!</div>
+          <ul class="plan-features">
+            <li>✅ <strong>تمام امکانات پکیج نقره‌ای +</strong></li>
+            <li>✅ <strong>مجهز به ایجنت هوش مصنوعی پاسخگو به سوالات</strong></li>
+            <li>✅ اتصال مستقیم مشاوره هوشمند به دکمه رزرو</li>
+            <li>✅ یادآوری خودکار دوره ترمیم به مشتریان قبلی</li>
+            <li>✅ پر کردن خودکار وقت‌های کنسلی از لیست انتظار</li>
+            <li>✅ ورود یکجای لیست خدمات با هوش مصنوعی</li>
+          </ul>
+          <a href="https://ble.ir/Applink_Vip_Bot" target="_blank" class="btn btn-bale">سفارش نسخه VIP در بله</a>
+        </div>
+
+        <!-- پلن سوم (اختصاصی کلینیک) -->
+        <div class="price-card">
+          <div class="plan-name">پکیج رویال (برند اختصاصی)</div>
+          <div class="plan-target">ویژه کلینیک‌های زیبایی، دندانپزشکی و مراکز بزرگ</div>
+          <div class="plan-price">۱۲,۰۰۰,۰۰۰ <small>تومان / سالانه</small></div>
+          <div class="daily-anchor">👑 جایگزین کامل شیفت شب پذیرش</div>
+          <ul class="plan-features">
+            <li>✅ <strong>ساخت بازوی اختصاصی با نام و لوگوی مرکز شما</strong></li>
+            <li>✅ راه‌اندازی و آموزش صفر تا صد توسط تیم فنی ما</li>
+            <li>✅ اتصال درگاه پرداخت مستقیم به شبای کلینیک</li>
+            <li>✅ سوالات پیش‌نیاز پزشکی هوشمند قبل از ثبت نوبت</li>
+            <li>✅ گزارش‌های مالی و مدیریتی پیشرفته + پشتیبانی VIP</li>
+          </ul>
+          <a href="https://ble.ir/Applink_Vip_Bot" target="_blank" class="btn btn-outline">مشاوره و سفارش اختصاصی</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ۶. سوالات متداول -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>پاسخ به دغدغه‌های رایج مدیران</h2>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>آیا بیعانه مشتریان به حساب خود من واریز می‌شود؟</summary>
+          <p>بله ۱۰۰٪! شما می‌توانید هم شماره کارت خودتان را ثبت کنید تا مشتری فیش واریزی بفرستد و با یک کلیک تایید کنید، و هم درگاه پرداخت مستقیم به شماره شبای خودتان متصل کنید. هیچ پولی از مشتریان شما نزد ما نگه داشته نمی‌شود.</p>
+        </details>
+
+        <details>
+          <summary>من دانش فنی و وقت تنظیم ربات را ندارم؛ چقدر طول می‌کشد؟</summary>
+          <p>کمتر از ۳ دقیقه! کافیست لیست خدمات و قیمت‌هایتان را به صورت یک پیام معمولی در بله بفرستید تا هوش مصنوعی همه چیز را بسازد. همچنین در پکیج‌های VIP و رویال، تیم ما صفر تا صد تنظیمات اولیه را برایتان انجام می‌دهد.</p>
+        </details>
+
+        <details>
+          <summary>چرا ربات در پیام‌رسان «بله» طراحی شده است؟</summary>
+          <p>به دو دلیل کلیدی: اول اینکه مشتریان شما برای باز کردن ربات و پرداخت اینترنتی شاپرک نیازی به خاموش و روشن کردن فیلترشکن ندارند؛ دوم اینکه بله متصل به شبکه بانکی رسمی کشور است و بیشترین نرخ تکمیل پرداخت بیعانه را دارد.</p>
+        </details>
+
+        <details>
+          <summary>چطور مشتریان اینستاگرامم را وارد ربات کنم؟</summary>
+          <p>ما به شما یک لینک اختصاصی کوتاه می‌دهیم تا در قسمت Bio پیج اینستاگرام و استوری‌های خود بگذارید. مشتری با یک کلیک مستقیم وارد منشی هوشمند شما می‌شود و نوبتش را ثبت می‌کند.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ۷. فوتر -->
+  <footer>
+    <div class="container">
+      <p style="font-weight: 800; color: #fff; font-size: 1.1rem; margin-bottom: 8px;">
+        🤖 ApplinkBot.com — دستیار هوشمند کسب‌وکارهای نوین ایران
+      </p>
+      <p>طراحی‌شده با معماری هیبریدی هوش مصنوعی | پشتیبانی مستقیم در پیام‌رسان بله: <strong>@Applink_Vip_Bot</strong></p>
+    </div>
+  </footer>
+
+  <!-- نوار چسبان موبایل -->
+  <div class="mobile-sticky-cta">
+    <a href="https://ble.ir/Applink_Vip_Bot" target="_blank" class="btn btn-bale" style="width: 100%;">
+      🚀 تست رایگان ربات هوشمند در بله
+    </a>
+  </div>
+
+  <!-- اسکریپت‌های تعاملی (شبیه‌ساز چت + ماشین‌حساب) -->
+  <script>
+    // ۱. داده‌های شبیه‌ساز چت برای شغل‌های مختلف
+    const demos = {
+      salon: {
+        header: "منشی هوشمند سالن زیبایی گل‌آرا",
+        messages: [
+          { sender: "user", text: "سلام عزیزم، موهام دکلره داره و خیلی خشک شده. برای احیا چی خوبه و هزینه‌ش چقدره؟" },
+          {
+            sender: "bot",
+            text: "سلام خوش اومدی عزیزم! 🌸 برای موی دکلره و خشک، «پروتئین‌تراپی سرد» پیش خانم رضایی عالیه چون بدون آسیب ساقه مو رو کامل احیا می‌کنه.\n💰 هزینه: ۱,۲۰۰,۰۰۰ تومان (مدت: ۲ ساعت)",
+            btnText: "📅 مشاهده وقت‌های خالی پروتئین‌تراپی",
+            replyAfterClick: "✅ نزدیک‌ترین وقت‌های خالی خانم رضایی:\n• دوشنبه ساعت ۱۶:۰۰\n• چهارشنبه ساعت ۱۷:۳۰\n\nبا پرداخت ۲۰۰,۰۰۰ تومان بیعانه نوبت شما قطعی می‌شود. 💳"
+          }
+        ]
+      },
+      clinic: {
+        header: "پذیرش هوشمند کلینیک دندانپزشکی مهر",
+        messages: [
+          { sender: "user", text: "سلام وقت بخیر، دندان آسیابم به آب سرد تیر می‌کشه. فردا عصر دکتر وقت دارن؟" },
+          {
+            sender: "bot",
+            text: "سلام، سلامت باشید 🦷 حساسیت به سرما می‌تونه نشانه پوسیدگی مینا یا التهاب عصب باشه. پیشنهاد می‌کنم ابتدا «معاینه و گرافی دیجیتال» (۲۰ دقیقه) انجام بشه.\nدکتر احمدی فردا عصر حضور دارند.",
+            btnText: "📅 رزرو نوبت معاینه فردا عصر",
+            replyAfterClick: "✅ تایم ۱۷:۲۰ فردا برای شما به مدت ۱۰ دقیقه رزرو موقت شد.\nلطفاً جهت قطعی شدن نوبت روی دکمه پرداخت حق ویزیت کلیک فرمایید."
+          }
+        ]
+      },
+      service: {
+        header: "نوبت‌دهی هوشمند اتوسرویس و کارواش مدرن",
+        messages: [
+          { sender: "user", text: "سلام، صفرشویی کامل داخل کابین با سرامیک بدنه چقدر زمان می‌بره؟ پنجشنبه جا دارید؟" },
+          {
+            sender: "bot",
+            text: "سلام ارادت! 🚗 پکیج صفرشویی VIP + سرامیک یک‌ساله حدود ۵ ساعت زمان نیاز داره و هزینه کل ۳,۵۰۰,۰۰۰ تومان هست.\nبرای پنجشنبه فقط ۱ ظرفیت صبح خالی مونده!",
+            btnText: "📅 رزرو ظرفیت پنجشنبه ساعت ۰۹:۰۰",
+            replyAfterClick: "✅ ساعت ۰۹:۰۰ پنجشنبه انتخاب شد! لطفاً شماره تماس و مدل خودرو را تایید فرمایید تا لوکیشن دقیق برایتان ارسال شود. 📍"
+          }
+        ]
+      }
+    };
+
+    function switchDemo(type, btnEl) {
+      document.querySelectorAll('.demo-tab').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+
+      const data = demos[type];
+      document.getElementById('chat-header-name').innerText = data.header;
+      const chatBox = document.getElementById('chat-box');
+      chatBox.innerHTML = '';
+
+      data.messages.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'msg ' + (m.sender === 'user' ? 'msg-user' : 'msg-bot');
+        div.innerText = m.text;
+
+        if (m.btnText) {
+          const inlineBtn = document.createElement('button');
+          inlineBtn.className = 'inline-btn';
+          inlineBtn.innerText = m.btnText + ' (کلیک کنید!)';
+          inlineBtn.onclick = function() {
+            inlineBtn.disabled = true;
+            inlineBtn.style.opacity = '0.6';
+            inlineBtn.innerText = '✓ انتخاب شد';
+            const replyDiv = document.createElement('div');
+            replyDiv.className = 'msg msg-bot';
+            replyDiv.innerText = m.replyAfterClick;
+            chatBox.appendChild(replyDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+          };
+          div.appendChild(inlineBtn);
+        }
+        chatBox.appendChild(div);
+      });
+    }
+
+    // ۲. منطق ماشین‌حساب محاسبه ضرر سالانه
+    function updateCalculator() {
+      const cancelsPerWeek = parseInt(document.getElementById('cancel-slider').value, 10);
+      const avgPrice = parseInt(document.getElementById('price-slider').value, 10);
+
+      document.getElementById('cancel-count-val').innerText = cancelsPerWeek.toLocaleString('fa-IR');
+      document.getElementById('service-price-val').innerText = avgPrice.toLocaleString('fa-IR');
+
+      const annualLoss = cancelsPerWeek * avgPrice * 52;
+      document.getElementById('annual-loss-output').innerText = annualLoss.toLocaleString('fa-IR') + ' تومان';
+    }
+
+    // اجرای اولیه هنگام لود صفحه
+    window.addEventListener('DOMContentLoaded', () => {
+      switchDemo('salon', document.querySelector('.demo-tab.active'));
+      updateCalculator();
+    });
+  </script>
+</body>
+</html>
